@@ -221,7 +221,7 @@
     },
     {
       "id": "multiplayer-shooter",
-      "title": "Multiplayer Shooter (UE)",
+      "title": "Multiplayer Shooter",
       "category": "unreal",
       "featured": true,
       "visible": true,
@@ -253,7 +253,7 @@
     },
     {
       "id": "zombie-hunt-ue",
-      "title": "Zombie Hunt (UE)",
+      "title": "Zombie Hunt",
       "category": "unreal",
       "featured": false,
       "visible": true,
@@ -276,6 +276,11 @@
       "links": {
         "play": "",
         "repo": ""
+      },
+      "caseStudy": {
+        "problem": "",
+        "architecture": "",
+        "result": ""
       }
     },
     {
