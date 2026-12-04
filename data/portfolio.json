@@ -17,10 +17,22 @@
     "avatar": "assets/images/profile2-curvedborder-554x577.png",
     "resumeUrl": "",
     "stats": [
-      { "value": "UE5 / Unity", "label": "Core Engines" },
-      { "value": "3+ VR", "label": "Shipped @ IDZ" },
-      { "value": "22+", "label": "Games Built" },
-      { "value": "9.07", "label": "B.Sc. IT CGPI" }
+      {
+        "value": "UE5 / Unity",
+        "label": "Core Engines"
+      },
+      {
+        "value": "3+ VR",
+        "label": "Shipped @ IDZ"
+      },
+      {
+        "value": "22+",
+        "label": "Games Built"
+      },
+      {
+        "value": "9.07",
+        "label": "B.Sc. IT CGPI"
+      }
     ]
   },
   "contact": {
@@ -45,7 +57,13 @@
         "Implemented responsive VR interaction, weapon/combat mechanics, enemy AI behavior, and frame-rate-conscious Blueprint & C++ workflows.",
         "Collaborated across design and engineering to iterate on player feel, spatial UX, and performance."
       ],
-      "tags": ["Unreal Engine", "VR", "C++", "Blueprints", "Combat & AI"]
+      "tags": [
+        "Unreal Engine",
+        "VR",
+        "C++",
+        "Blueprints",
+        "Combat & AI"
+      ]
     }
   ],
   "education": [
@@ -69,19 +87,39 @@
   "skills": [
     {
       "group": "Game Engines",
-      "items": ["Unreal Engine 5", "Unity Engine", "VR Development", "Sequencer & Cinematics"]
+      "items": [
+        "Unreal Engine 5",
+        "Unity Engine",
+        "VR Development",
+        "Sequencer & Cinematics"
+      ]
     },
     {
       "group": "Programming",
-      "items": ["C++", "Unreal Blueprints", "C#", "Object-Oriented Architecture"]
+      "items": [
+        "C++",
+        "Unreal Blueprints",
+        "C#",
+        "Object-Oriented Architecture"
+      ]
     },
     {
       "group": "Gameplay Systems",
-      "items": ["AI & NavMesh", "Combat & Weapon Systems", "UMG / Game UI", "Multiplayer Replication"]
+      "items": [
+        "AI & NavMesh",
+        "Combat & Weapon Systems",
+        "UMG / Game UI",
+        "Multiplayer Replication"
+      ]
     },
     {
       "group": "Tools & Workflow",
-      "items": ["Git & GitHub", "Performance Profiling", "Level & Terrain Tools", "Itch.io Publishing"]
+      "items": [
+        "Git & GitHub",
+        "Performance Profiling",
+        "Level & Terrain Tools",
+        "Itch.io Publishing"
+      ]
     }
   ],
   "projects": [
@@ -93,7 +131,12 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Endless Runner", "Blueprints", "UMG"],
+      "tags": [
+        "Unreal Engine",
+        "Endless Runner",
+        "Blueprints",
+        "UMG"
+      ],
       "thumbnail": "assets/images/gamelogo-816x816.png",
       "youtubeId": "4zrzXh2700s",
       "summary": "Fast-paced 3D endless runner set across ancient ruins with dynamic obstacles, power-ups, and full HUD/menu flow.",
@@ -107,7 +150,10 @@
         "architecture": "Modular tile spawner with pooled power-up pickups and UMG-bound player state.",
         "result": "Smooth endless loop with instant restart and clear visual feedback for active power-ups."
       },
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "assassin-warrior",
@@ -117,7 +163,12 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Open World", "Traversal", "Combat"],
+      "tags": [
+        "Unreal Engine",
+        "Open World",
+        "Traversal",
+        "Combat"
+      ],
       "thumbnail": "assets/images/logo-400x395.png",
       "youtubeId": "O5ky84V8Dvc",
       "summary": "Third-person action-adventure set in an open world featuring horse riding, climbing traversal, quests, and atmospheric lighting.",
@@ -131,7 +182,10 @@
         "architecture": "State-driven character controller with mount possession and trace-based ledge detection.",
         "result": "Cohesive exploration loop combining traversal, quests, and cinematic Unreal lighting."
       },
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "dark-genesis",
@@ -141,7 +195,12 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Wave Survival", "Boss AI", "Combat"],
+      "tags": [
+        "Unreal Engine",
+        "Wave Survival",
+        "Boss AI",
+        "Combat"
+      ],
       "thumbnail": "assets/images/coverlogocurved-1024x1024.png",
       "youtubeId": "GHcw_WlbSZE",
       "summary": "Wave-based zombie survival shooter featuring multi-directional horde combat, varied arsenal, and boss encounters.",
@@ -155,17 +214,25 @@
         "architecture": "Wave manager coordinating spawn pacing, weapon data profiles, and boss phase logic.",
         "result": "Escalating survival loop culminating in multi-stage boss fights."
       },
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "multiplayer-shooter",
-      "title": "Multiplayer Shooter",
+      "title": "Multiplayer Shooter (UE)",
       "category": "unreal",
       "featured": true,
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Multiplayer", "Weapon System", "Replication"],
+      "tags": [
+        "Unreal Engine",
+        "Multiplayer",
+        "Weapon System",
+        "Replication"
+      ],
       "thumbnail": "assets/images/1s-400x400.png",
       "youtubeId": "A2ItNassBTY",
       "summary": "Networked third-person shooter featuring replicated movement, weapon switching, reloading, and drop/quick-equip mechanics.",
@@ -179,7 +246,10 @@
         "architecture": "Server-authoritative weapon inventory with replicated state updates and client feedback.",
         "result": "Responsive multiplayer combat prototype supporting full weapon lifecycle."
       },
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "zombie-hunt-ue",
@@ -189,7 +259,12 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "C++", "Blueprints", "AI & Vehicles"],
+      "tags": [
+        "Unreal Engine",
+        "C++",
+        "Blueprints",
+        "AI & Vehicles"
+      ],
       "thumbnail": "assets/images/gamelogo-255x280.png",
       "youtubeId": "2lm6YKWs6zs",
       "summary": "Hybrid C++ and Blueprint mission-based zombie survival game with sculpted terrain, AI navigation, and drivable vehicles.",
@@ -198,7 +273,10 @@
         "Custom sculpted landscape with foliage, buildings, and mission zones.",
         "Drivable car system for rapid map traversal and NavMesh zombie AI."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "aero-world-express",
@@ -208,7 +286,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Flight & Delivery", "Missions"],
+      "tags": [
+        "Unreal Engine",
+        "Flight & Delivery",
+        "Missions"
+      ],
       "thumbnail": "assets/images/aeroworldexpress-1-1024x1024.png",
       "youtubeId": "WCNEsLQGGlg",
       "summary": "Time-based delivery adventure where players pilot multiple transport modes across diverse routes and timed quests.",
@@ -217,7 +299,10 @@
         "Time-based delivery challenges and mission objectives.",
         "Progressive difficulty across Aero World regions."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "angry-bird-3d",
@@ -227,7 +312,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Physics", "3D Slingshot"],
+      "tags": [
+        "Unreal Engine",
+        "Physics",
+        "3D Slingshot"
+      ],
       "thumbnail": "assets/images/logo-front-816x693.png",
       "youtubeId": "hI_TaPsUHmA",
       "summary": "3D physics slingshot game preserving classic side-angle trajectory aiming with unique bird abilities across multiple levels.",
@@ -236,7 +325,10 @@
         "Unique bird abilities (Red, Chuck, Bomb, Blue) for strategic destruction.",
         "Multi-level progression with destructible structures."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "city-runner",
@@ -246,7 +338,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Runner", "Power-Ups"],
+      "tags": [
+        "Unreal Engine",
+        "Runner",
+        "Power-Ups"
+      ],
       "thumbnail": "assets/images/cityrunner-333x293.png",
       "youtubeId": "08BA8X2zllY",
       "summary": "Urban lane-based endless runner with smooth slide, jump, and turn controls plus Shield, High Jump, and Magnet power-ups.",
@@ -255,7 +351,10 @@
         "Temporary Shield invincibility and High Jump traversal boosts.",
         "Magnet power-up for automatic nearby collectible pickup."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "the-knights",
@@ -265,7 +364,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Platformer", "Boss Fight"],
+      "tags": [
+        "Unreal Engine",
+        "Platformer",
+        "Boss Fight"
+      ],
       "thumbnail": "assets/images/knight-modified-400x364.png",
       "youtubeId": "ly1ptPM6EcM",
       "summary": "2D-style action platformer built in Unreal Engine with sword & ability combat, distinct enemy patterns, and a final boss.",
@@ -274,7 +377,10 @@
         "Varied enemy types with distinct attack patterns.",
         "Multi-phase end-level boss encounter."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "snake-rush",
@@ -284,7 +390,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Action", "Mission Setup"],
+      "tags": [
+        "Unreal Engine",
+        "Action",
+        "Mission Setup"
+      ],
       "thumbnail": "assets/images/snakerush-512x512.png",
       "youtubeId": "GUbtQGNH5ak",
       "summary": "Action mission prototype with clear pre-mission briefings, NavMesh enemy AI, and close-range combat.",
@@ -293,7 +403,10 @@
         "AI navigation with close-range attack behavior.",
         "Clean menu and pause HUD integration."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "brick-breaker",
@@ -303,7 +416,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unreal Engine Developer",
-      "tags": ["Unreal Engine", "Arcade", "Physics"],
+      "tags": [
+        "Unreal Engine",
+        "Arcade",
+        "Physics"
+      ],
       "thumbnail": "assets/images/gamelogo-244x241.png",
       "youtubeId": "kA3uM0ExR1M",
       "summary": "Classic arcade Brick Breaker rebuilt in Unreal Engine with responsive paddle physics and escalating level layouts.",
@@ -312,7 +429,10 @@
         "Progressive level difficulty with faster ball speeds and layouts.",
         "Intuitive left/right controls."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "zombie-shooter-unity",
@@ -322,7 +442,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "NavMesh AI"],
+      "tags": [
+        "Unity",
+        "C#",
+        "NavMesh AI"
+      ],
       "thumbnail": "assets/images/gamelogo-772x648.png",
       "youtubeId": "UiRUorlfueQ",
       "summary": "Mission-based zombie shooter in Unity featuring NavMesh enemy pathfinding, close-range AI attacks, and briefing HUD.",
@@ -331,7 +455,10 @@
         "Unity NavMesh zombie AI with close-range combat.",
         "Pre-mission objective briefing system."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "royal-bite",
@@ -341,7 +468,12 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "NavMesh", "Simulation"],
+      "tags": [
+        "Unity",
+        "C#",
+        "NavMesh",
+        "Simulation"
+      ],
       "thumbnail": "assets/images/gamelogo-230x269.png",
       "youtubeId": "AZ8pxQJ-eqU",
       "summary": "Restaurant management game using Unity NavMesh marker navigation, live customer order queues, and ingredient economy.",
@@ -350,7 +482,10 @@
         "Customer order management, meal prep, and serving loop.",
         "Ingredient purchasing and kitchen stock management."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "snakes-and-ladders",
@@ -360,7 +495,12 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "2D Board Game", "Power-Ups"],
+      "tags": [
+        "Unity",
+        "C#",
+        "2D Board Game",
+        "Power-Ups"
+      ],
       "thumbnail": "assets/images/gamelogo-512x512.png",
       "youtubeId": "N4LYGV99ru8",
       "summary": "Modern 2D twist on the classic board game featuring turn management, dice physics, and Super Six / Reverse Roll / X2 power-ups.",
@@ -369,7 +509,10 @@
         "Fair multi-player turn management and dice roll system.",
         "Animated snake slides and ladder climbs."
       ],
-      "links": { "play": "https://play.google.com/store/search?q=Snakes%20And%20Ladder&c=apps&hl=en-US", "repo": "" }
+      "links": {
+        "play": "https://play.google.com/store/search?q=Snakes%20And%20Ladder&c=apps&hl=en-US",
+        "repo": ""
+      }
     },
     {
       "id": "ninja-run",
@@ -379,7 +522,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "Endless Runner"],
+      "tags": [
+        "Unity",
+        "C#",
+        "Endless Runner"
+      ],
       "thumbnail": "assets/images/ninjarun-549x463.jpg",
       "youtubeId": "QcJjJZlsLMU",
       "summary": "Action endless runner with selectable ninja characters, swipe/tap controls, and Blade Throw / Shield / Magnet power-ups.",
@@ -388,7 +535,10 @@
         "Magnet, High-Jump, Shield, and Blade Throw abilities.",
         "Escalating speed and obstacle density over survival time."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "car-controller",
@@ -398,7 +548,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "Vehicle Physics"],
+      "tags": [
+        "Unity",
+        "C#",
+        "Vehicle Physics"
+      ],
       "thumbnail": "assets/images/car-594x585.jpg",
       "youtubeId": "s-dUqYM4CJs",
       "summary": "Interactive vehicle physics sandbox with door-open toggles, controllable headlights, and multi-angle camera switching.",
@@ -407,7 +561,10 @@
         "Interactive car door toggles and working headlights.",
         "First-person, third-person, and cinematic camera modes."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "carrom-board",
@@ -417,7 +574,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "2D Physics"],
+      "tags": [
+        "Unity",
+        "C#",
+        "2D Physics"
+      ],
       "thumbnail": "assets/images/mainmenu-background-640x640.jpg",
       "youtubeId": "Gjoq1JIeuFw",
       "summary": "Classic 2D Carrom board simulation with automatic coin formation, striker baseline aiming, and 4-pocket physics.",
@@ -426,7 +587,10 @@
         "Striker positioning, aim line, and shot power control.",
         "Smooth 2D collision physics for white, black, and queen coins."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "fruit-ninja",
@@ -436,7 +600,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "Touch & Swipe"],
+      "tags": [
+        "Unity",
+        "C#",
+        "Touch & Swipe"
+      ],
       "thumbnail": "assets/images/gamelogo-640x640.png",
       "youtubeId": "JbAEYP1fFf8",
       "summary": "Fast-paced fruit-slicing arcade game with accurate swipe detection, combo multipliers, and responsive blade trail FX.",
@@ -445,7 +613,10 @@
         "Combo scoring system and varied fruit properties.",
         "Visual blade trails and modular C# architecture."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "knife-hit",
@@ -455,7 +626,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "Hyper-Casual"],
+      "tags": [
+        "Unity",
+        "C#",
+        "Hyper-Casual"
+      ],
       "thumbnail": "assets/images/gameicon-400x400.png",
       "youtubeId": "GuMp1mmHRVI",
       "summary": "Hyper-casual precision throwing game with rotating targets, unique knife skins, bonus fruit hits, and instant restarts.",
@@ -464,7 +639,10 @@
         "Collision detection to avoid hitting embedded knives.",
         "Unlockable knife designs and instant restart loop."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "cannon-shooter",
@@ -474,7 +652,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "Wave Defense"],
+      "tags": [
+        "Unity",
+        "C#",
+        "Wave Defense"
+      ],
       "thumbnail": "assets/images/logocurve-1024x1024.png",
       "youtubeId": "dHBO8KjY824",
       "summary": "Tactical wave-defense game where players manage cannon cooldowns to hold off waves of zombies and monsters.",
@@ -483,7 +665,10 @@
         "Wave-based progression with varied enemy types.",
         "Base defense mechanics."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "ping-pong",
@@ -493,7 +678,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "Arcade"],
+      "tags": [
+        "Unity",
+        "C#",
+        "Arcade"
+      ],
       "thumbnail": "assets/images/gamelogo-302x303.png",
       "youtubeId": "qB3eHqc4_L4",
       "summary": "Clean 2-paddle arcade Ping Pong with dynamic ball bounce angles and a 3-goal match system.",
@@ -502,7 +691,10 @@
         "Angle-based ball bounce physics.",
         "3-goal scoring and match flow."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "tic-tac-toe",
@@ -512,7 +704,11 @@
       "visible": true,
       "year": "2024",
       "role": "Unity Developer",
-      "tags": ["Unity", "C#", "AI Opponent"],
+      "tags": [
+        "Unity",
+        "C#",
+        "AI Opponent"
+      ],
       "thumbnail": "assets/images/gamelogo-259x261.png",
       "youtubeId": "iZAIxDqI0zw",
       "summary": "Classic 3×3 strategy game supporting both local 2-player matches and a single-player AI opponent.",
@@ -521,7 +717,10 @@
         "X/O side selection and win/draw detection.",
         "Instant match restart flow."
       ],
-      "links": { "play": "", "repo": "" }
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "legacy-light",
@@ -531,12 +730,22 @@
       "visible": true,
       "year": "2025",
       "role": "Unreal Sequencer & Lighting",
-      "tags": ["Unreal Engine", "Cinematic", "Lighting"],
+      "tags": [
+        "Unreal Engine",
+        "Cinematic",
+        "Lighting"
+      ],
       "thumbnail": "assets/images/ram-512x512.png",
       "youtubeId": "DNXRSAe21ng",
       "summary": "Atmospheric cave cinematic showcasing ancient warrior relics of Ram and Hanuman lit by dramatic volumetric shafts.",
-      "features": ["Volumetric cave lighting", "Unreal Sequencer camera choreography"],
-      "links": { "play": "", "repo": "" }
+      "features": [
+        "Volumetric cave lighting",
+        "Unreal Sequencer camera choreography"
+      ],
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "the-chomped-axe",
@@ -546,12 +755,22 @@
       "visible": true,
       "year": "2025",
       "role": "Unreal Environment & Cinematic",
-      "tags": ["Unreal Engine", "Environment", "Wildlife"],
+      "tags": [
+        "Unreal Engine",
+        "Environment",
+        "Wildlife"
+      ],
       "thumbnail": "assets/images/forests-props-512x512.png",
       "youtubeId": "IlZBmGKJg6w",
       "summary": "Serene riverside forest scene featuring an embedded axe prop surrounded by animated elephants, deer, and foliage.",
-      "features": ["River & forest environment assembly", "Animated wildlife staging"],
-      "links": { "play": "", "repo": "" }
+      "features": [
+        "River & forest environment assembly",
+        "Animated wildlife staging"
+      ],
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "fallen-leaf",
@@ -561,12 +780,22 @@
       "visible": true,
       "year": "2025",
       "role": "Unreal Cinematic",
-      "tags": ["Unreal Engine", "Sequencer", "Nature"],
+      "tags": [
+        "Unreal Engine",
+        "Sequencer",
+        "Nature"
+      ],
       "thumbnail": "assets/images/leaf-fall-512x512.png",
       "youtubeId": "q5LSqxz5MYA",
       "summary": "Contemplative short sequence tracking a single leaf drifting through a sunlit breeze.",
-      "features": ["Depth-of-field camera tracking", "Natural wind & particle motion"],
-      "links": { "play": "", "repo": "" }
+      "features": [
+        "Depth-of-field camera tracking",
+        "Natural wind & particle motion"
+      ],
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "spartan-life",
@@ -576,12 +805,22 @@
       "visible": true,
       "year": "2025",
       "role": "Unreal Cinematic",
-      "tags": ["Unreal Engine", "Character", "Sunset Lighting"],
+      "tags": [
+        "Unreal Engine",
+        "Character",
+        "Sunset Lighting"
+      ],
       "thumbnail": "assets/images/spartan-512x512.png",
       "youtubeId": "3oTbKDd5ppI",
       "summary": "A lone Spartan warrior standing by a tranquil lake at sunset, framed with warm golden-hour rim lighting.",
-      "features": ["Golden-hour sky & water reflections", "Character mood framing"],
-      "links": { "play": "", "repo": "" }
+      "features": [
+        "Golden-hour sky & water reflections",
+        "Character mood framing"
+      ],
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "fantasy-forests",
@@ -591,12 +830,22 @@
       "visible": true,
       "year": "2025",
       "role": "Unreal Cinematic",
-      "tags": ["Unreal Engine", "Night Lighting", "Sequencer"],
+      "tags": [
+        "Unreal Engine",
+        "Night Lighting",
+        "Sequencer"
+      ],
       "thumbnail": "assets/images/forests-animal-512x512.png",
       "youtubeId": "XhQyee1oNxk",
       "summary": "Moonlit forest sequence where a lion and lioness emerge from opposite paths beneath a starlit sky.",
-      "features": ["Nighttime starlit atmosphere", "Dual-subject camera composition"],
-      "links": { "play": "", "repo": "" }
+      "features": [
+        "Nighttime starlit atmosphere",
+        "Dual-subject camera composition"
+      ],
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     },
     {
       "id": "forest-house",
@@ -606,12 +855,22 @@
       "visible": true,
       "year": "2025",
       "role": "Unreal Environment & Cinematic",
-      "tags": ["Unreal Engine", "Environment", "Foliage"],
+      "tags": [
+        "Unreal Engine",
+        "Environment",
+        "Foliage"
+      ],
       "thumbnail": "assets/images/forests-house-512x512.png",
       "youtubeId": "xLLrqR-EeNU",
       "summary": "Quiet woodland cabin nestled deep inside dense foliage and natural sunlight.",
-      "features": ["Dense forest foliage composition", "Architectural prop lighting"],
-      "links": { "play": "", "repo": "" }
+      "features": [
+        "Dense forest foliage composition",
+        "Architectural prop lighting"
+      ],
+      "links": {
+        "play": "",
+        "repo": ""
+      }
     }
   ],
   "devlogs": []
