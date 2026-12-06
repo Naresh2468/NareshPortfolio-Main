@@ -69,6 +69,83 @@
     } else {
       wrap.hidden = true;
     }
+
+    applyScrollReveals(grid);
+  }
+
+  let revealObserver = null;
+
+  function applyScrollReveals(scope = document) {
+    if (!('IntersectionObserver' in window)) return;
+    if (!revealObserver) {
+      document.body.classList.add('anim-ready');
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-visible', 'true');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.04, rootMargin: '0px 0px 90px 0px' });
+    }
+
+    const targets = scope.querySelectorAll(
+      '.section-head, .filter-bar, .stat-tile, .project-card, .timeline-card, .edu-card, .skill-group, .contact-panel'
+    );
+    const vh = window.innerHeight || 800;
+    targets.forEach((el, idx) => {
+      if (el.getAttribute('data-visible') === 'true') return;
+      el.classList.add('reveal');
+      el.style.setProperty('--reveal-delay', `${(idx % 3) * 65}ms`);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh - 20 && rect.bottom > 0) {
+        requestAnimationFrame(() => el.setAttribute('data-visible', 'true'));
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  function setupScrollFX() {
+    const progressEl = document.getElementById('scroll-progress');
+    const headerEl = document.getElementById('site-header');
+    const navAnchors = [...document.querySelectorAll('#nav-links a[href^="#"]')];
+    const sections = navAnchors
+      .map(a => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
+    let ticking = false;
+    const updateScroll = () => {
+      ticking = false;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressEl) {
+        const pct = Math.min(1, Math.max(0, y / maxScroll));
+        progressEl.style.transform = `scaleX(${pct.toFixed(4)})`;
+      }
+      if (headerEl) {
+        headerEl.classList.toggle('scrolled', y > 24);
+      }
+
+      if (sections.length) {
+        let activeId = '';
+        const probe = y + 140;
+        for (const sec of sections) {
+          if (probe >= sec.offsetTop) activeId = sec.id;
+        }
+        navAnchors.forEach(a => {
+          a.classList.toggle('active', activeId && a.getAttribute('href') === `#${activeId}`);
+        });
+      }
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScroll);
+      }
+    }, { passive: true });
+    updateScroll();
   }
 
   function renderAll(data, isDraft) {
@@ -91,7 +168,7 @@
     setText('hero-location', data.profile.location || '');
     const heroAvatar = document.getElementById('hero-avatar');
     if (heroAvatar) {
-      heroAvatar.src = data.profile.avatar || 'assets/images/profile2-curvedborder-554x577.png';
+      heroAvatar.src = data.profile.avatar || 'assets/images/Personal/NareshV2.png';
     }
     setText('about-text', data.profile.about || '');
     setText('footer-name', data.profile.name || '');
@@ -209,6 +286,8 @@
         } catch (_) {}
       });
     }
+
+    applyScrollReveals(document);
   }
 
   function setupEvents() {
@@ -286,6 +365,7 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     setupEvents();
+    setupScrollFX();
     try {
       const { data, isDraft } = await load();
       renderAll(data, isDraft);

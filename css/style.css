@@ -92,20 +92,62 @@ body {
   font-weight: 500;
   line-height: 1.65;
   color: var(--text);
+  background: #050811;
+  position: relative;
+}
+
+/* Fixed GPU ambient armor lighting backdrop (avoids Chrome sticky-header glitch) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background:
-    /* Subtle diagonal armor-plate pattern */
-    repeating-linear-gradient(
-      135deg,
-      transparent 0px,
-      transparent 60px,
-      rgba(79, 195, 247, 0.015) 60px,
-      rgba(79, 195, 247, 0.015) 61px
+    /* Subtle wide angled metallic armor light planes (crimson left, blue right) */
+    linear-gradient(125deg,
+      rgba(185, 28, 28, 0.16) 0%,
+      rgba(185, 28, 28, 0.04) 18%,
+      transparent 34%,
+      rgba(255, 255, 255, 0.015) 34.2%,
+      transparent 44%,
+      rgba(79, 195, 247, 0.025) 58%,
+      transparent 58.3%,
+      rgba(30, 79, 143, 0.07) 72%,
+      rgba(41, 121, 255, 0.16) 100%
     ),
-    /* Atmospheric depth glow */
-    radial-gradient(ellipse 70% 50% at 75% 0%, rgba(30, 79, 143, 0.18), transparent 60%),
-    radial-gradient(ellipse 40% 40% at 15% 20%, rgba(185, 28, 28, 0.08), transparent 60%),
-    radial-gradient(ellipse 50% 60% at 50% 100%, rgba(10, 16, 32, 0.95), transparent),
-    var(--bg-deep);
+    /* Secondary diagonal metallic bevels */
+    repeating-linear-gradient(
+      125deg,
+      transparent 0px,
+      transparent 140px,
+      rgba(148, 163, 184, 0.022) 140px,
+      rgba(148, 163, 184, 0.022) 142px,
+      transparent 142px,
+      transparent 240px
+    ),
+    /* Atmospheric radial studio glow: Crimson Left + Cobalt/Energon Right */
+    radial-gradient(ellipse 48% 58% at 0% 22%, rgba(220, 38, 38, 0.24), transparent 68%),
+    radial-gradient(ellipse 52% 62% at 96% 18%, rgba(41, 121, 255, 0.24), transparent 68%),
+    radial-gradient(ellipse 40% 45% at 85% 65%, rgba(79, 195, 247, 0.08), transparent 65%),
+    radial-gradient(ellipse 55% 60% at 50% 100%, rgba(6, 10, 18, 0.96), transparent),
+    #050811;
+}
+
+/* ── Top Scroll Progress Hairline ── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 80;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--crimson-flame), var(--cobalt-glow), var(--energon-bright));
+  box-shadow: 0 0 10px rgba(79, 195, 247, 0.55);
+  pointer-events: none;
+  will-change: transform;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -125,9 +167,16 @@ img { max-width: 100%; display: block; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(6, 10, 18, 0.92);
+  background: rgba(5, 8, 17, 0.86);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--edge);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(5, 8, 17, 0.96);
+  border-bottom-color: var(--edge-strong);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.75);
 }
 
 /* Crimson accent line across top */
@@ -188,7 +237,7 @@ img { max-width: 100%; display: block; }
   color: var(--energon);
 }
 
-.nav-links a:hover::after {
+.nav-links a::after {
   content: "";
   position: absolute;
   bottom: -4px;
@@ -197,6 +246,14 @@ img { max-width: 100%; display: block; }
   height: 2px;
   background: var(--energon);
   box-shadow: 0 0 8px var(--energon);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
@@ -239,6 +296,10 @@ img { max-width: 100%; display: block; }
 
 .btn:hover {
   transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
 }
 
 .btn-primary {
@@ -288,8 +349,9 @@ img { max-width: 100%; display: block; }
    SECTIONS — with panel-line separators
    ═══════════════════════════════════════════════ */
 section {
-  padding: 80px 0;
+  padding: 64px 0;
   position: relative;
+  scroll-margin-top: 72px;
 }
 
 /* Angled section divider */
@@ -297,7 +359,7 @@ section::after {
   content: "";
   display: block;
   height: 1px;
-  margin-top: 80px;
+  margin-top: 64px;
   background: linear-gradient(90deg, transparent, var(--edge-strong) 20%, var(--crimson-soft) 50%, var(--edge-strong) 80%, transparent);
 }
 
@@ -355,14 +417,22 @@ section:last-of-type::after {
   overflow: hidden;
 }
 
-/* Atmospheric background glow behind hero */
+/* Atmospheric background glow behind hero (crimson left, cobalt/energon right) */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 55% 65% at 70% 30%, rgba(30, 79, 143, 0.14), transparent),
-    radial-gradient(ellipse 35% 45% at 20% 70%, rgba(185, 28, 28, 0.06), transparent);
+    linear-gradient(120deg,
+      rgba(220, 38, 38, 0.14) 0%,
+      transparent 35%,
+      transparent 65%,
+      rgba(41, 121, 255, 0.16) 100%
+    ),
+    radial-gradient(ellipse 42% 62% at 6% 45%, rgba(220, 38, 38, 0.16), transparent 70%),
+    radial-gradient(ellipse 48% 68% at 84% 40%, rgba(41, 121, 255, 0.2), transparent 68%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
   pointer-events: none;
 }
 
@@ -468,11 +538,47 @@ section:last-of-type::after {
   box-shadow: 0 0 10px var(--energon-soft);
 }
 
-/* ── Hero Avatar Card — Cinematic Frame ── */
+/* ── Hero Avatar Card — Reference Crimson-to-Energon Border & Rim Glow ── */
+.hero-card-wrap {
+  position: relative;
+  filter:
+    drop-shadow(-10px 8px 22px rgba(220, 38, 38, 0.34))
+    drop-shadow(10px -6px 24px rgba(56, 189, 248, 0.34));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.hero-card-wrap:hover {
+  transform: translateY(-4px);
+  filter:
+    drop-shadow(-12px 10px 26px rgba(220, 38, 38, 0.44))
+    drop-shadow(12px -8px 28px rgba(56, 189, 248, 0.46));
+}
+
 .hero-card {
   position: relative;
   border-radius: 0;
-  /* Angular mechanical frame */
+  /* Angular mechanical chamfer */
+  clip-path: polygon(
+    0 22px,
+    22px 0,
+    100% 0,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    0 100%
+  );
+  /* Dual crimson-left -> cobalt -> energon-cyan border gradient */
+  background: linear-gradient(
+    118deg,
+    #ef4444 0%,
+    #dc2626 24%,
+    #1e3a8a 52%,
+    #2979ff 76%,
+    #38bdf8 100%
+  );
+  padding: 2.5px;
+}
+
+.hero-card-inner {
   clip-path: polygon(
     0 20px,
     20px 0,
@@ -481,64 +587,40 @@ section:last-of-type::after {
     calc(100% - 20px) 100%,
     0 100%
   );
-  background: linear-gradient(160deg, var(--cobalt-deep), var(--bg-plate));
-  padding: 3px;
-}
-
-.hero-card-inner {
-  clip-path: polygon(
-    0 18px,
-    18px 0,
-    100% 0,
-    100% calc(100% - 18px),
-    calc(100% - 18px) 100%,
-    0 100%
-  );
-  background: var(--bg);
-  padding: 6px;
+  /* Studio crimson-left + energon-blue-right rim glow behind transparent portrait */
+  background:
+    radial-gradient(circle at 14% 78%, rgba(220, 38, 38, 0.65) 0%, rgba(185, 28, 28, 0.22) 32%, transparent 62%),
+    radial-gradient(circle at 86% 62%, rgba(41, 121, 255, 0.58) 0%, rgba(56, 189, 248, 0.22) 34%, transparent 64%),
+    radial-gradient(ellipse 90% 70% at 50% 25%, rgba(15, 32, 66, 0.9), #050a16 80%);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
 }
 
 .hero-avatar {
   width: 100%;
-  aspect-ratio: 3 / 3.5;
+  aspect-ratio: 3 / 3.45;
   object-fit: cover;
+  object-position: center top;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   clip-path: polygon(
-    0 16px,
-    16px 0,
+    0 20px,
+    20px 0,
     100% 0,
-    100% calc(100% - 16px),
-    calc(100% - 16px) 100%,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
     0 100%
   );
 }
 
-/* Energon glow edge on card */
-.hero-card::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  width: 50%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--energon));
-  box-shadow: 0 0 10px var(--energon);
-  z-index: 2;
-}
-
-.hero-card::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: -1px;
-  width: 40%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--crimson-flame), transparent);
-  box-shadow: 0 0 10px var(--crimson-glow);
-  z-index: 2;
+.hero-card-wrap:hover .hero-avatar {
+  transform: scale(1.025);
 }
 
 .hero-card-meta {
-  display: none; /* Removed — was ugly */
+  display: none;
 }
 
 /* ── KPI Stats Strip ── */
@@ -620,6 +702,22 @@ section:last-of-type::after {
   aspect-ratio: 16 / 9;
   background: var(--bg-deep);
   overflow: hidden;
+}
+
+/* Subtle diagonal metallic sheen sweep on card hover */
+.card-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(128, 216, 255, 0.14) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.project-card:hover .card-media::before {
+  transform: translateX(120%);
 }
 
 .card-media img {
@@ -1146,9 +1244,75 @@ section:last-of-type::after {
   .case-grid {
     grid-template-columns: 1fr;
   }
+  .hero-card-wrap,
   .hero-card {
     max-width: 320px;
     margin: 0 auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   MOTION — Restrained Scroll & Entrance Reveals
+   ═══════════════════════════════════════════════ */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-grid > div:first-child > * {
+  animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-grid > div:first-child > *:nth-child(1) { animation-delay: 0.04s; }
+.hero-grid > div:first-child > *:nth-child(2) { animation-delay: 0.10s; }
+.hero-grid > div:first-child > *:nth-child(3) { animation-delay: 0.16s; }
+.hero-grid > div:first-child > *:nth-child(4) { animation-delay: 0.22s; }
+.hero-grid > div:first-child > *:nth-child(5) { animation-delay: 0.28s; }
+
+.hero-card-wrap {
+  animation: hero-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+/* Scroll reveal items (activated via JS when .anim-ready is on body) */
+.anim-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(2px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.anim-ready .reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-grid > div:first-child > *,
+  .hero-card-wrap,
+  .status-dot {
+    animation: none !important;
+  }
+  .anim-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .scroll-progress {
+    display: none;
   }
 }
 
