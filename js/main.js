@@ -338,22 +338,36 @@
       const name = document.getElementById('c-name').value.trim();
       const email = document.getElementById('c-email').value.trim();
       const message = document.getElementById('c-message').value.trim();
-      const endpoint = state.data?.contact?.formEndpoint;
+      const endpoint = (state.data?.contact?.formEndpoint || '').trim();
 
       if (endpoint) {
         status.textContent = 'Sending...';
         try {
-          const res = await fetch(endpoint, {
+          const isUuidKey = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(endpoint);
+          const web3Match = endpoint.match(/api\.web3forms\.com\/submit\?access_key=([^&]+)/i);
+          const url = (isUuidKey || web3Match) ? 'https://api.web3forms.com/submit' : endpoint;
+          const payload = (isUuidKey || web3Match)
+            ? {
+                access_key: isUuidKey ? endpoint : decodeURIComponent(web3Match[1]),
+                subject: `Portfolio Inquiry from ${name}`,
+                from_name: 'NARESH.DEV Portfolio',
+                name,
+                email,
+                message
+              }
+            : { name, email, message };
+
+          const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ name, email, message })
+            body: JSON.stringify(payload)
           });
-          if (!res.ok) throw new Error('Request failed');
+          const result = await res.json().catch(() => ({}));
+          if (!res.ok || result?.success === false) throw new Error(result?.message || 'Request failed');
           status.textContent = 'Message sent! Thanks for reaching out.';
           e.target.reset();
         } catch (_) {
-          status.textContent = 'Could not send via form endpoint. Opening email client instead...';
-          window.location.href = `mailto:${state.data.contact.email}?subject=${encodeURIComponent('Portfolio Inquiry from ' + name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + email)}`;
+          status.textContent = 'Could not send right now. Please try email directly.';
         }
       } else {
         const to = state.data?.contact?.email || 'choudharynaresh2018@gmail.com';
