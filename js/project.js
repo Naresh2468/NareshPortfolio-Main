@@ -97,10 +97,11 @@
         if (!btn) return;
         renderStage(Number(btn.dataset.idx));
       });
+
       const prevBtn = document.getElementById('strip-prev');
       const nextBtn = document.getElementById('strip-next');
-      if (prevBtn) prevBtn.addEventListener('click', () => { strip.scrollLeft -= 260; });
-      if (nextBtn) nextBtn.addEventListener('click', () => { strip.scrollLeft += 260; });
+      if (prevBtn) prevBtn.addEventListener('click', () => renderStage(activeIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => renderStage(activeIdx + 1));
     }
 
     const lb = document.getElementById('steam-lightbox');
@@ -189,7 +190,7 @@
 
       const thumbStripHtml = mediaItems.length > 1 ? `
         <div class="steam-strip-wrap">
-          <button type="button" class="strip-arrow" id="strip-prev" aria-label="Scroll thumbnails left">‹</button>
+          <button type="button" class="strip-arrow" id="strip-prev" aria-label="Previous screenshot">‹</button>
           <div class="steam-thumb-strip" id="steam-thumb-strip">
             ${mediaItems.map((m, i) => `
               <button type="button" class="steam-thumb ${i === 0 ? 'active' : ''}" data-idx="${i}" title="${esc(m.label)}">
@@ -198,7 +199,7 @@
               </button>
             `).join('')}
           </div>
-          <button type="button" class="strip-arrow" id="strip-next" aria-label="Scroll thumbnails right">›</button>
+          <button type="button" class="strip-arrow" id="strip-next" aria-label="Next screenshot">›</button>
         </div>
       ` : '';
 
