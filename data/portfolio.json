@@ -471,6 +471,38 @@
       }
     },
     {
+      "id": "car-destruction",
+      "title": "Chaos Car Destruction",
+      "category": "unreal",
+      "featured": false,
+      "visible": true,
+      "year": "2026",
+      "role": "Unreal Engine Developer",
+      "tags": [
+        "Unreal Engine 5",
+        "Blueprints"
+      ],
+      "thumbnail": "assets/images/cardestructiongameicon.png",
+      "youtubeId": "9etC7BkaxkY",
+      "summary": "An Unreal Engine vehicle driving and crash-physics prototype built with Chaos Destruction, combining responsive handling and drifting with real-time morph deformation, interactive vehicle controls, and full-health explosion mechanics.",
+      "features": [
+        "Chaos Destruction & Impact Deformation: Wall collisions trigger real-time mesh morph deformation alongside structural damage and breakable parts.",
+        "Engine Toggle (Start/Stop): Interactive ignition system to turn the car engine on and off dynamically.",
+        "Headlight Controls: Switchable high-beam and low-beam lighting modes for driving visibility.",
+        "Smooth Drifting Physics: Tuned vehicle handling designed for responsive, smooth drifting performance.",
+        "Health & Explosion System: Full vehicle damage tracking that triggers complete destruction and a blast sequence when health reaches 0%."
+      ],
+      "caseStudy": {
+        "problem": "",
+        "architecture": "",
+        "result": ""
+      },
+      "links": {
+        "play": "",
+        "repo": ""
+      }
+    },
+    {
       "id": "zombie-shooter-unity",
       "title": "Zombie Shooter",
       "category": "unity",
