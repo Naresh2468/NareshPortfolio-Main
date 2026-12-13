@@ -124,6 +124,37 @@
   ],
   "projects": [
     {
+      "id": "diwali-crackers",
+      "title": "Diwali Crackers",
+      "category": "unreal",
+      "featured": false,
+      "visible": true,
+      "year": "2026",
+      "role": "Unreal Engine Developer",
+      "tags": [
+        "Unreal Engine 5",
+        "Blueprints"
+      ],
+      "thumbnail": "assets/images/diwali.png",
+      "youtubeId": "nqXpdOEJkJE",
+      "summary": "An interactive first-person Diwali celebration scene and VFX prototype built in Unreal Engine, set on a lantern- and diya-lit night street where players can ignite multiple types of fireworks with a sparkler/lighter stick.",
+      "features": [
+        "Fountain / Cone: Vertical golden-orange spark stream with gradual fizzle.",
+        "Ground Spinner (Chakri): Spinning multi-colored disc emitting radial sparks and ground-skid motion across the asphalt.",
+        "Bottle Rocket / Sky Shot: Ground ignition followed by a vertical launch past overhead lanterns and an aerial particle burst.",
+        "Cracker Chain (Ladi): Sequential popping strip producing sparks, smoke, and arcing embers across the street."
+      ],
+      "caseStudy": {
+        "problem": "",
+        "architecture": "",
+        "result": ""
+      },
+      "links": {
+        "play": "",
+        "repo": ""
+      }
+    },
+    {
       "id": "ruins-run",
       "title": "Ruins Run",
       "category": "unreal",
