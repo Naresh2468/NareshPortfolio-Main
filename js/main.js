@@ -1,13 +1,28 @@
 (() => {
-  const { esc, load, clearDraft } = window.PortfolioStore;
+  const { esc, load } = window.PortfolioStore;
+
+  const VALID_VIEWS = ['home', 'projects', 'about', 'contact'];
+  const HASH_TO_VIEW = {
+    '': 'home',
+    top: 'home',
+    home: 'home',
+    featured: 'home',
+    experience: 'about',
+    projects: 'projects',
+    about: 'about',
+    resume: 'about',
+    skills: 'about',
+    contact: 'contact'
+  };
 
   let state = {
     data: null,
+    view: 'home',
     filter: 'all',
-    search: '',
-    showAllArchive: false,
-    initialLimit: 6
+    search: ''
   };
+
+  let revealObserver = null;
 
   function categoryLabel(cat) {
     if (cat === 'unreal') return 'Unreal Engine';
@@ -37,44 +52,6 @@
     `;
   }
 
-  function renderArchive() {
-    const grid = document.getElementById('archive-grid');
-    const wrap = document.getElementById('show-more-wrap');
-    const btn = document.getElementById('show-more-btn');
-
-    const visibleProjects = (state.data.projects || []).filter(p => p.visible !== false);
-    const q = state.search.trim().toLowerCase();
-
-    const filtered = visibleProjects.filter(p => {
-      if (state.filter !== 'all' && p.category !== state.filter) return false;
-      if (!q) return true;
-      const hay = `${p.title} ${p.summary} ${(p.tags || []).join(' ')} ${p.category}`.toLowerCase();
-      return hay.includes(q);
-    });
-
-    const isDefaultAll = state.filter === 'all' && !q;
-    const list = (isDefaultAll && !state.showAllArchive)
-      ? filtered.slice(0, state.initialLimit)
-      : filtered;
-
-    grid.innerHTML = list.length
-      ? list.map(renderProjectCard).join('')
-      : '<p style="color: var(--text-muted); grid-column: 1 / -1;">No matching projects found.</p>';
-
-    if (isDefaultAll && filtered.length > state.initialLimit) {
-      wrap.hidden = false;
-      btn.textContent = state.showAllArchive
-        ? 'Show Fewer Projects'
-        : `Show All ${filtered.length} Projects`;
-    } else {
-      wrap.hidden = true;
-    }
-
-    applyScrollReveals(grid);
-  }
-
-  let revealObserver = null;
-
   function applyScrollReveals(scope = document) {
     if (!('IntersectionObserver' in window)) return;
     if (!revealObserver) {
@@ -94,11 +71,12 @@
     );
     const vh = window.innerHeight || 800;
     targets.forEach((el, idx) => {
+      if (el.closest('.page-view')?.hidden) return;
       if (el.getAttribute('data-visible') === 'true') return;
       el.classList.add('reveal');
-      el.style.setProperty('--reveal-delay', `${(idx % 3) * 65}ms`);
+      el.style.setProperty('--reveal-delay', `${(idx % 3) * 55}ms`);
       const rect = el.getBoundingClientRect();
-      if (rect.top < vh - 20 && rect.bottom > 0) {
+      if (rect.top < vh - 10 && rect.bottom > 0) {
         requestAnimationFrame(() => el.setAttribute('data-visible', 'true'));
       } else {
         revealObserver.observe(el);
@@ -106,78 +84,218 @@
     });
   }
 
-  function setupScrollFX() {
+  function updateScrollProgress() {
     const progressEl = document.getElementById('scroll-progress');
     const headerEl = document.getElementById('site-header');
-    const navAnchors = [...document.querySelectorAll('#nav-links a[href^="#"]')];
-    const sections = navAnchors
-      .map(a => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
+    const y = window.scrollY || window.pageYOffset || 0;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressEl) {
+      const pct = maxScroll > 20 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      progressEl.style.transform = `scaleX(${pct.toFixed(4)})`;
+    }
+    if (headerEl) {
+      headerEl.classList.toggle('scrolled', y > 24);
+    }
+  }
 
+  function setupScrollFX() {
     let ticking = false;
-    const updateScroll = () => {
-      ticking = false;
-      const y = window.scrollY || window.pageYOffset || 0;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      if (progressEl) {
-        const pct = Math.min(1, Math.max(0, y / maxScroll));
-        progressEl.style.transform = `scaleX(${pct.toFixed(4)})`;
-      }
-      if (headerEl) {
-        headerEl.classList.toggle('scrolled', y > 24);
-      }
-
-      if (sections.length) {
-        let activeId = '';
-        const probe = y + 140;
-        for (const sec of sections) {
-          if (probe >= sec.offsetTop) activeId = sec.id;
-        }
-        navAnchors.forEach(a => {
-          a.classList.toggle('active', activeId && a.getAttribute('href') === `#${activeId}`);
-        });
-      }
-    };
-
     window.addEventListener('scroll', () => {
       if (!ticking) {
         ticking = true;
-        requestAnimationFrame(updateScroll);
+        requestAnimationFrame(() => {
+          ticking = false;
+          updateScrollProgress();
+        });
       }
     }, { passive: true });
-    updateScroll();
+    updateScrollProgress();
   }
 
-  function renderAll(data, isDraft) {
+  function switchView(targetView, { updateHash = true, scrollTarget = null } = {}) {
+    const view = VALID_VIEWS.includes(targetView) ? targetView : 'home';
+    state.view = view;
+
+    document.querySelectorAll('.page-view').forEach(sec => {
+      const match = sec.dataset.view === view;
+      sec.hidden = !match;
+      sec.classList.toggle('active', match);
+    });
+
+    document.querySelectorAll('.nav-links a[data-nav], .side-tabs a[data-nav]').forEach(a => {
+      a.classList.toggle('active', a.dataset.nav === view);
+    });
+
+    closeSideTabs();
+
+    if (updateHash) {
+      const nextHash = scrollTarget ? `#${scrollTarget}` : `#${view}`;
+      if (location.hash !== nextHash) {
+        history.pushState(null, '', nextHash);
+      }
+    }
+
+    const activePanel = document.getElementById(`view-${view}`);
+    const targetEl = scrollTarget ? activePanel?.querySelector(`#${scrollTarget}`) : null;
+    if (targetEl) {
+      requestAnimationFrame(() => targetEl.scrollIntoView({ behavior: 'smooth' }));
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    if (activePanel) applyScrollReveals(activePanel);
+    requestAnimationFrame(updateScrollProgress);
+  }
+
+  function applyHashRoute() {
+    const raw = (location.hash || '').replace(/^#/, '').toLowerCase();
+    const mapped = HASH_TO_VIEW[raw] || 'home';
+    switchView(mapped, {
+      updateHash: false,
+      scrollTarget: raw === 'featured' ? 'featured' : raw === 'experience' ? 'experience-list' : null
+    });
+  }
+
+  function renderArchive() {
+    const grid = document.getElementById('archive-grid');
+    if (!grid || !state.data) return;
+
+    const visibleProjects = (state.data.projects || []).filter(p => p.visible !== false);
+    const q = state.search.trim().toLowerCase();
+
+    const filtered = visibleProjects.filter(p => {
+      if (state.filter !== 'all' && p.category !== state.filter) return false;
+      if (!q) return true;
+      const hay = `${p.title} ${p.summary} ${(p.tags || []).join(' ')} ${p.category}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    grid.innerHTML = filtered.length
+      ? filtered.map(renderProjectCard).join('')
+      : '<p style="color: var(--text-muted); grid-column: 1 / -1;">No matching projects found.</p>';
+
+    applyScrollReveals(grid);
+    requestAnimationFrame(updateScrollProgress);
+  }
+
+  function closeSideTabs() {
+    const panel = document.getElementById('side-tabs');
+    const toggle = document.getElementById('nav-toggle');
+    if (!panel) return;
+    if (panel.contains(document.activeElement)) document.activeElement.blur();
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function setupSideTabs() {
+    const panel = document.getElementById('side-tabs');
+    const edge = document.getElementById('edge-zone');
+    const toggle = document.getElementById('nav-toggle');
+    const closeBtn = document.getElementById('side-tabs-close');
+    if (!panel) return;
+
+    const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    let hideTimer = null;
+
+    function openPanel() {
+      clearTimeout(hideTimer);
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+      if (toggle) toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function scheduleHide(delay) {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(closeSideTabs, delay);
+    }
+
+    // Desktop: reveal on left edge hover, hide when the mouse leaves the panel
+    if (!isTouch && edge) {
+      edge.addEventListener('mouseenter', openPanel);
+      edge.addEventListener('mouseleave', () => scheduleHide(260));
+      panel.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      panel.addEventListener('mouseleave', () => scheduleHide(220));
+    }
+
+    // Button (mobile) and close button
+    if (toggle) {
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (panel.classList.contains('open')) closeSideTabs();
+        else openPanel();
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener('click', closeSideTabs);
+
+    // Click or tap outside the panel closes it
+    document.addEventListener('pointerdown', (e) => {
+      if (!panel.classList.contains('open')) return;
+      if (panel.contains(e.target) || edge?.contains(e.target) || toggle?.contains(e.target)) return;
+      closeSideTabs();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSideTabs();
+    });
+
+    // Mobile: swipe from the left edge to the right opens the panel
+    let touchStartX = null;
+    let touchStartY = null;
+    document.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      if (!t || panel.classList.contains('open')) { touchStartX = null; return; }
+      if (t.clientX <= 28) {
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+      }
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const t = e.changedTouches[0];
+      if (t && t.clientX - touchStartX > 48 && Math.abs(t.clientY - touchStartY) < 70) openPanel();
+      touchStartX = null;
+      touchStartY = null;
+    }, { passive: true });
+  }
+
+  function renderAll(data) {
     state.data = data;
     const setText = (id, text) => {
       const el = document.getElementById(id);
       if (el) el.textContent = text;
     };
 
-    if (isDraft) {
-      const draftBanner = document.getElementById('draft-banner');
-      if (draftBanner) draftBanner.hidden = false;
-    }
-
     document.title = data.meta?.siteTitle || `${data.profile.name} — Portfolio`;
     setText('brand-name', data.meta?.brandName || 'NARESH.DEV');
     setText('hero-availability', data.profile.availability || '');
     setText('hero-name', data.profile.name || '');
     setText('hero-headline', data.profile.headline || '');
-    setText('hero-location', data.profile.location || '');
     const heroAvatar = document.getElementById('hero-avatar');
     if (heroAvatar) {
-      heroAvatar.src = data.profile.avatar || 'assets/images/Personal/NareshV2.png';
+      heroAvatar.src = data.profile.avatar || 'assets/images/Personal/NareshV3.png';
     }
     setText('about-text', data.profile.about || '');
     setText('footer-name', data.profile.name || '');
     setText('footer-year', new Date().getFullYear());
 
-    const resumeBtn = document.getElementById('resume-btn');
-    if (data.profile.resumeUrl) {
-      resumeBtn.href = data.profile.resumeUrl;
-      resumeBtn.hidden = false;
+    const visibleProjects = (data.projects || []).filter(p => p.visible !== false);
+    const featured = visibleProjects.filter(p => p.featured);
+
+    const allBtn = document.querySelector('#filter-tabs [data-filter="all"]');
+    if (allBtn) allBtn.textContent = `All (${visibleProjects.length})`;
+    const toAllBtn = document.getElementById('featured-to-all-btn');
+    if (toAllBtn) toAllBtn.textContent = `Browse All ${visibleProjects.length} Projects →`;
+
+    const resumeUrl = (data.profile.resumeUrl || '').trim();
+    if (resumeUrl) {
+      ['header-resume-btn', 'resume-btn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.href = resumeUrl;
+          el.hidden = false;
+        }
+      });
     }
 
     // Socials
@@ -203,7 +321,6 @@
       `).join('');
 
     // Featured (Top 4-6)
-    const featured = (data.projects || []).filter(p => p.visible !== false && p.featured);
     document.getElementById('featured-grid').innerHTML = featured.map(renderProjectCard).join('');
 
     // Archive
@@ -287,22 +404,24 @@
       });
     }
 
-    applyScrollReveals(document);
+    const activeViewEl = document.getElementById(`view-${state.view}`);
+    if (activeViewEl) applyScrollReveals(activeViewEl);
   }
 
   function setupEvents() {
-    const toggle = document.getElementById('nav-toggle');
-    const navLinks = document.getElementById('nav-links');
-    toggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-nav]');
+      if (!link) return;
+      e.preventDefault();
+      switchView(link.dataset.nav);
     });
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+
+    const toAllBtn = document.getElementById('featured-to-all-btn');
+    if (toAllBtn) {
+      toAllBtn.addEventListener('click', () => switchView('projects'));
+    }
+
+    window.addEventListener('hashchange', applyHashRoute);
 
     document.getElementById('filter-tabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
@@ -310,7 +429,6 @@
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.filter = btn.dataset.filter;
-      state.showAllArchive = false;
       renderArchive();
     });
 
@@ -318,19 +436,6 @@
       state.search = e.target.value;
       renderArchive();
     });
-
-    document.getElementById('show-more-btn').addEventListener('click', () => {
-      state.showAllArchive = !state.showAllArchive;
-      renderArchive();
-    });
-
-    const discardBtn = document.getElementById('discard-draft-btn');
-    if (discardBtn) {
-      discardBtn.addEventListener('click', () => {
-        clearDraft();
-        location.reload();
-      });
-    }
 
     document.getElementById('contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -379,10 +484,12 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     setupEvents();
+    setupSideTabs();
     setupScrollFX();
+    applyHashRoute();
     try {
-      const { data, isDraft } = await load();
-      renderAll(data, isDraft);
+      const { data } = await load();
+      renderAll(data);
     } catch (err) {
       document.getElementById('featured-grid').innerHTML =
         `<p style="color:#fca5a5;">Could not load portfolio data (${esc(err.message)}). If opening locally via file://, run a local static server.</p>`;

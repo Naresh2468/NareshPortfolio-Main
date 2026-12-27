@@ -1,6 +1,6 @@
 {
   "meta": {
-    "siteTitle": "Naresh Choudhary â€” Unreal Engine & Game Developer",
+    "siteTitle": "Naresh Choudhary — Unreal Engine & Game Developer",
     "brandName": "NARESH.DEV",
     "accentMode": "optimus",
     "version": "1.0.0"
@@ -49,7 +49,7 @@
       "id": "idz-pvt-ltd",
       "role": "Unreal Engine Game Developer",
       "company": "IDZ Private Limited",
-      "period": "April 2025 â€“ Present",
+      "period": "April 2025 – Present",
       "current": true,
       "summary": "Developing immersive VR gameplay systems, combat mechanics, and interactive environments in Unreal Engine.",
       "highlights": [
@@ -71,7 +71,7 @@
       "id": "gii",
       "title": "Unreal & Unity Game Development",
       "institution": "Game Institute of India",
-      "period": "2023 â€“ 2025",
+      "period": "2023 – 2025",
       "grade": "Grade: Excellent",
       "logo": "assets/images/giproper-580x580.png"
     },
@@ -79,7 +79,7 @@
       "id": "bsc-it",
       "title": "B.Sc. in Information Technology",
       "institution": "Sheth N.K.T.T. College, Thane",
-      "period": "2020 â€“ 2023",
+      "period": "2020 – 2023",
       "grade": "CGPI: 9.07 / 10.0",
       "logo": "assets/images/shethproper-580x580.png"
     }
@@ -933,7 +933,7 @@
       ],
       "thumbnail": "assets/images/gamelogo-259x261.png",
       "youtubeId": "iZAIxDqI0zw",
-      "summary": "Classic 3Ã—3 strategy game supporting both local 2-player matches and a single-player AI opponent.",
+      "summary": "Classic 3×3 strategy game supporting both local 2-player matches and a single-player AI opponent.",
       "features": [
         "Local Two-Player and Single-Player vs AI modes.",
         "X/O side selection and win/draw detection.",
